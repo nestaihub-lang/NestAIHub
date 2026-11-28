@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="72" y="72" width="656" height="306" rx="18" fill="#FFFFFF"/>
+    <text x="108" y="122" fill="#0D9468" font-family="system-ui,sans-serif" font-size="15" font-weight="600">https://nestaihub.com/tools/word-counter</text>
+    <text x="108" y="160" fill="#0F2744" font-family="system-ui,sans-serif" font-size="24" font-weight="800">Word Counter — Free Online Text Tool | NestAIHub</text>
+    <rect x="108" y="182" width="584" height="86" rx="10" fill="#F8FAFC" stroke="#10B981" stroke-width="2"/>
+    <text x="128" y="214" fill="#334155" font-family="system-ui,sans-serif" font-size="16">Count words, characters, sentences, and reading time instantly</text>
+    <text x="128" y="242" fill="#334155" font-family="system-ui,sans-serif" font-size="16">in your browser with zero sign-up or server uploads.</text>
+    <rect x="108" y="294" width="210" height="36" rx="8" fill="#10B981"/>
+    <text x="130" y="317" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="14" font-weight="700">120–155 Chars Optimal</text>
+  
+</svg>

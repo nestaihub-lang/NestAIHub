@@ -1,0 +1,136 @@
+---
+import { siteConfig } from '../config/site';
+import { toolCategories } from '../data/categories';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0F2744" />
+          <path d="M18 44V20L32 34L46 20V44" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="32" cy="18" r="5" fill="#10B981" />
+        </svg>
+        <span>{siteConfig.name}</span>
+      </a>
+      <p class="footer-desc">
+        {siteConfig.tagline} Free, fast, browser-based online tools and practical AI educational resources designed for everyday productivity.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="footer-heading">Tool Categories</h3>
+      <ul class="footer-list">
+        {toolCategories.map((cat) => (
+          <li><a href={`/categories/${cat.slug}`}>{cat.name}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="footer-heading">Platform</h3>
+      <ul class="footer-list">
+        <li><a href="/tools">All 20 Free Tools</a></li>
+        <li><a href="/blog">Blog &amp; Guides</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/sitemap">HTML Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="footer-heading">Policies &amp; Legal</h3>
+      <ul class="footer-list">
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/terms-and-conditions">Terms and Conditions</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/editorial-policy">Editorial Policy</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.</p>
+      <p>Built for fast, privacy-friendly local browser processing.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    margin-top: 4rem;
+    padding-top: 3rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+  }
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+  .footer-desc {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin: 0;
+    max-width: 320px;
+  }
+  .footer-heading {
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .footer-list a {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+  .footer-list a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding: 1.25rem 0;
+  }
+  .footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .footer-bottom-inner p {
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

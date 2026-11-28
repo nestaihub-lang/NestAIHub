@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="64" y="96" width="672" height="258" rx="18" fill="#FFFFFF"/>
+    <rect x="96" y="132" width="608" height="62" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="120" y="170" fill="#64748B" font-family="monospace" font-size="18">https://nestaihub.com/tools/</text>
+    <rect x="430" y="143" width="246" height="40" rx="8" fill="#10B981"/>
+    <text x="452" y="169" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="700">word-counter</text>
+    <text x="96" y="246" fill="#0F2744" font-family="system-ui,sans-serif" font-size="18" font-weight="800">Anatomy of a Clean URL Slug</text>
+    <text x="96" y="280" fill="#475569" font-family="system-ui,sans-serif" font-size="15">✓ Lowercase letters   ✓ Hyphenated words   ✓ No special symbols</text>
+  
+</svg>

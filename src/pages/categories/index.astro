@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { toolCategories } from '../../data/categories';
+import { getToolsByCategory } from '../../data/tools';
+---
+
+<BaseLayout
+  title="Tool Categories | NestAIHub"
+  description="Explore NestAIHub tool categories including AI Tools, Text Tools, SEO Tools, Developer Tools, Image Tools, and Calculator Tools."
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Categories' }]} />
+      <h1 class="section-title" style="font-size: clamp(1.85rem, 3vw, 2.4rem);">Browse Tool Categories</h1>
+      <p class="section-subtitle" style="margin-bottom: 2rem;">
+        Choose a category to discover focused online utilities and practical AI guides.
+      </p>
+
+      <div class="grid grid-3">
+        {toolCategories.map((cat) => {
+          const count = getToolsByCategory(cat.slug).length;
+          return (
+            <article class="card card-hover">
+              <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem;">
+                <span class="badge" style="padding: 0.45rem;">
+                  <Icon name={cat.icon} size={20} />
+                </span>
+                <h2 style="margin: 0; font-size: 1.15rem;">{cat.name}</h2>
+              </div>
+              <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.93rem; flex: 1;">
+                {cat.description}
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.84rem; color: var(--text-muted);">
+                  {cat.slug === 'ai-tools' ? 'Guides & Tutorials' : `${count} Free Tools`}
+                </span>
+                <a href={`/categories/${cat.slug}`} class="btn btn-outline btn-sm">
+                  Explore <Icon name="arrow-right" size={14} />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

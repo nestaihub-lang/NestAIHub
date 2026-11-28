@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="64" y="64" width="672" height="322" rx="18" fill="#FFFFFF"/>
+    <text x="104" y="112" fill="#0F2744" font-family="system-ui,sans-serif" font-size="22" font-weight="800">Live Writing Metrics Dashboard</text>
+    <rect x="104" y="142" width="136" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="128" y="196" fill="#0D9468" font-family="system-ui,sans-serif" font-size="30" font-weight="800">1,050</text>
+    <text x="138" y="226" fill="#64748B" font-family="system-ui,sans-serif" font-size="14">Words</text>
+    <rect x="256" y="142" width="136" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="282" y="196" fill="#0D9468" font-family="system-ui,sans-serif" font-size="30" font-weight="800">5,820</text>
+    <text x="286" y="226" fill="#64748B" font-family="system-ui,sans-serif" font-size="14">Characters</text>
+    <rect x="408" y="142" width="136" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="454" y="196" fill="#0D9468" font-family="system-ui,sans-serif" font-size="30" font-weight="800">62</text>
+    <text x="440" y="226" fill="#64748B" font-family="system-ui,sans-serif" font-size="14">Sentences</text>
+    <rect x="560" y="142" width="136" height="112" rx="12" fill="#0F2744"/>
+    <text x="588" y="196" fill="#34D399" font-family="system-ui,sans-serif" font-size="28" font-weight="800">5 min</text>
+    <text x="586" y="226" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="14">Read Time</text>
+    <rect x="104" y="280" width="592" height="64" rx="12" fill="#10B981" fill-opacity="0.12"/>
+    <text x="128" y="318" fill="#0F2744" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Tip: Track average sentence length (Words ÷ Sentences) to improve readability.</text>
+  
+</svg>

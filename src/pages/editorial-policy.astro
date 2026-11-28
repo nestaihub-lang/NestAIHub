@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`Editorial Policy | ${siteConfig.name}`}
+  description={`Read ${siteConfig.name}'s editorial standards for research, accuracy, updates, corrections, and AI disclosure.`}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Editorial Policy' }]} />
+      <div class="prose">
+        <h1>Editorial Policy</h1>
+        <p><em>Last updated: November 28, 2026</em></p>
+        <p>
+          {siteConfig.name} is committed to publishing practical, accurate, and original educational guides. This policy explains how our content is researched, written, and maintained.
+        </p>
+
+        <h2>1. Content Research and Writing Standards</h2>
+        <p>
+          Every article is written to solve a specific, real-world user question with clear structure, step-by-step instructions, and honest limitations. We avoid filler text, keyword stuffing, fabricated statistics, and sensational claims.
+        </p>
+
+        <h2>2. Accuracy and Product Comparisons</h2>
+        <p>
+          When discussing third-party software or AI platforms, we distinguish verified product capabilities from general editorial guidance. We do not claim to have conducted hands-on laboratory testing unless actual testing has been performed.
+        </p>
+
+        <h2>3. Use of Sources and AI Assistance</h2>
+        <p>
+          We reference official documentation and established technical standards when explaining concepts such as JSON syntax, SEO metadata, or browser APIs. Where AI tools are used to assist with outlining or editing, all drafts are reviewed, verified, and refined by human editors before publication.
+        </p>
+
+        <h2>4. Updates and Corrections</h2>
+        <p>
+          Technology evolves quickly. When tools or best practices change, we update affected articles and display an updated date. If you spot an error, please email <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> so we can review and correct it promptly.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

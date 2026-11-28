@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`Contact Us | ${siteConfig.name}`}
+  description={`Get in touch with ${siteConfig.name} for feedback, corrections, or general inquiries.`}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact Us' }]} />
+      <div class="prose">
+        <h1>Contact Us</h1>
+        <p>
+          We welcome feedback, bug reports, content corrections, and suggestions for new free tools on {siteConfig.name}.
+        </p>
+
+        <div class="card" style="margin: 1.5rem 0;">
+          <h2 style="margin-top: 0;">Direct Email</h2>
+          <p>
+            You can reach the website owner directly via email:
+          </p>
+          <p>
+            <a href={`mailto:${siteConfig.contactEmail}`} class="btn btn-primary btn-sm">
+              Email {siteConfig.contactEmail}
+            </a>
+          </p>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">
+            Note: Because {siteConfig.name} is hosted as a fast, zero-cost static website without a paid form backend, direct email is the most reliable way to reach us without third-party data intermediaries.
+          </p>
+        </div>
+
+        <h2>Before You Write</h2>
+        <ul>
+          <li><strong>Tool Issues:</strong> Please mention which tool URL and browser you were using.</li>
+          <li><strong>Article Corrections:</strong> Let us know the article title and the specific section you would like us to review (see our <a href="/editorial-policy">Editorial Policy</a>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

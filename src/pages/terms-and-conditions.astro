@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`Terms and Conditions | ${siteConfig.name}`}
+  description={`Terms and Conditions governing the use of ${siteConfig.name} tools and educational content.`}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms and Conditions' }]} />
+      <div class="prose">
+        <h1>Terms and Conditions</h1>
+        <p><em>Last updated: November 28, 2026</em></p>
+        <p>
+          By accessing and using {siteConfig.name} ({siteConfig.url}), you agree to the following Terms and Conditions.
+        </p>
+
+        <h2>1. Permitted Use</h2>
+        <p>
+          {siteConfig.name} provides free online tools and educational articles for personal, academic, and commercial productivity. You agree not to misuse the site, attempt to disrupt hosting infrastructure, or scrape content in violation of applicable laws.
+        </p>
+
+        <h2>2. Accuracy and Verification</h2>
+        <p>
+          All tools and articles are provided on an "as-is" and "as-available" basis. While we strive for accuracy, you are responsible for independently verifying important outputs—including calculations, converted files, code formatting, and passwords—before relying on them.
+        </p>
+
+        <h2>3. Intellectual Property</h2>
+        <p>
+          Original articles, branding, logos, and site design on {siteConfig.name} are the property of {siteConfig.name}. Content you input into our browser-based tools remains yours.
+        </p>
+
+        <h2>4. Limitation of Liability</h2>
+        <p>
+          {siteConfig.name} is not liable for any direct or indirect damages arising from your use of our tools or reliance on educational articles.
+        </p>
+
+        <h2>5. Changes to Terms</h2>
+        <p>
+          We may update these Terms and Conditions from time to time. Continued use of the website constitutes acceptance of any updated terms.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

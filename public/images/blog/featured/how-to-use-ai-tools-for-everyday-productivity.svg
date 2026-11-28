@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <circle cx="700" cy="80" r="130" fill="#10B981" fill-opacity="0.14"/>
+    <rect x="64" y="68" width="320" height="314" rx="16" fill="#162D4D" stroke="#2D4A73" stroke-width="2"/>
+    <rect x="92" y="102" width="140" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+    <text x="110" y="119" fill="#34D399" font-family="system-ui,sans-serif" font-size="13" font-weight="700">DAILY WORKFLOW</text>
+    <rect x="92" y="148" width="264" height="52" rx="10" fill="#0B192E"/>
+    <circle cx="118" cy="174" r="10" fill="#10B981"/>
+    <path d="M113 174l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="140" y="179" fill="#F1F5F9" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Draft &amp; Outline</text>
+    <rect x="92" y="216" width="264" height="52" rx="10" fill="#0B192E"/>
+    <circle cx="118" cy="242" r="10" fill="#10B981"/>
+    <path d="M113 242l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="140" y="247" fill="#F1F5F9" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Summarize Notes</text>
+    <rect x="92" y="284" width="264" height="52" rx="10" fill="#0B192E"/>
+    <circle cx="118" cy="310" r="10" fill="#10B981"/>
+    <path d="M113 310l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="140" y="315" fill="#F1F5F9" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Verify Locally</text>
+    <rect x="420" y="96" width="316" height="258" rx="16" fill="#FFFFFF"/>
+    <rect x="448" y="128" width="44" height="44" rx="12" fill="#10B981" fill-opacity="0.15"/>
+    <path d="M470 138l4 8 8 4-8 4-4 8-4-8-8-4 8-4 4-8z" fill="#0D9468"/>
+    <text x="506" y="148" fill="#0F2744" font-family="system-ui,sans-serif" font-size="18" font-weight="800">AI + Browser Tools</text>
+    <text x="506" y="168" fill="#64748B" font-family="system-ui,sans-serif" font-size="13">Smart Everyday Productivity</text>
+    <rect x="448" y="196" width="260" height="14" rx="7" fill="#E2E8F0"/>
+    <rect x="448" y="222" width="210" height="14" rx="7" fill="#E2E8F0"/>
+    <rect x="448" y="248" width="240" height="14" rx="7" fill="#E2E8F0"/>
+    <rect x="448" y="288" width="130" height="38" rx="9" fill="#0D9468"/>
+    <text x="472" y="312" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Save Time</text>
+  
+</svg>

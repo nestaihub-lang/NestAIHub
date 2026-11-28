@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="72" y="56" width="656" height="338" rx="18" fill="#162D4D" stroke="#2D4A73" stroke-width="2"/>
+    <text x="108" y="102" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="22" font-weight="800">4-Part Prompt Builder</text>
+    <rect x="108" y="128" width="280" height="86" rx="12" fill="#FFFFFF"/>
+    <text x="128" y="156" fill="#0D9468" font-family="system-ui,sans-serif" font-size="13" font-weight="800">1. ROLE</text>
+    <text x="128" y="182" fill="#0F2744" font-family="system-ui,sans-serif" font-size="15" font-weight="600">"Act as a technical editor..."</text>
+    <rect x="412" y="128" width="280" height="86" rx="12" fill="#FFFFFF"/>
+    <text x="432" y="156" fill="#0D9468" font-family="system-ui,sans-serif" font-size="13" font-weight="800">2. TASK</text>
+    <text x="432" y="182" fill="#0F2744" font-family="system-ui,sans-serif" font-size="15" font-weight="600">"Summarize into 5 actions..."</text>
+    <rect x="108" y="232" width="280" height="86" rx="12" fill="#FFFFFF"/>
+    <text x="128" y="260" fill="#0D9468" font-family="system-ui,sans-serif" font-size="13" font-weight="800">3. CONTEXT</text>
+    <text x="128" y="286" fill="#0F2744" font-family="system-ui,sans-serif" font-size="15" font-weight="600">"Audience: non-technical..."</text>
+    <rect x="412" y="232" width="280" height="86" rx="12" fill="#10B981"/>
+    <text x="432" y="260" fill="#06281E" font-family="system-ui,sans-serif" font-size="13" font-weight="800">4. CONSTRAINTS</text>
+    <text x="432" y="286" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="15" font-weight="700">"Bullets, under 120 words"</text>
+    <text x="108" y="360" fill="#94A3B8" font-family="system-ui,sans-serif" font-size="14">Clear Structure = Accurate AI Responses</text>
+  
+</svg>

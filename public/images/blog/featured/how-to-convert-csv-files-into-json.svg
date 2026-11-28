@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="64" y="64" width="286" height="322" rx="14" fill="#FFFFFF"/>
+    <rect x="64" y="64" width="286" height="52" rx="14" fill="#162D4D"/>
+    <text x="90" y="96" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Spreadsheet (.CSV)</text>
+    <rect x="88" y="140" width="238" height="38" rx="6" fill="#10B981" fill-opacity="0.16"/>
+    <text x="104" y="164" fill="#0F2744" font-family="monospace" font-size="14" font-weight="700">name, role, free</text>
+    <rect x="88" y="190" width="238" height="38" rx="6" fill="#F1F5F9"/>
+    <text x="104" y="214" fill="#334155" font-family="monospace" font-size="14">Alice, Editor, true</text>
+    <rect x="88" y="240" width="238" height="38" rx="6" fill="#F1F5F9"/>
+    <text x="104" y="264" fill="#334155" font-family="monospace" font-size="14">Bob, Dev, true</text>
+    <path d="M368 225h64" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+    <path d="M416 211l16 14-16 14" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="450" y="64" width="286" height="322" rx="14" fill="#0B192E" stroke="#2D4A73" stroke-width="2"/>
+    <text x="476" y="102" fill="#34D399" font-family="system-ui,sans-serif" font-size="16" font-weight="700">JSON Array (.JSON)</text>
+    <text x="476" y="148" fill="#94A3B8" font-family="monospace" font-size="14">[</text>
+    <text x="494" y="176" fill="#FFFFFF" font-family="monospace" font-size="14">{ "name": "Alice",</text>
+    <text x="510" y="204" fill="#34D399" font-family="monospace" font-size="14">"role": "Editor" },</text>
+    <text x="494" y="238" fill="#FFFFFF" font-family="monospace" font-size="14">{ "name": "Bob",</text>
+    <text x="510" y="266" fill="#34D399" font-family="monospace" font-size="14">"role": "Dev" }</text>
+    <text x="476" y="298" fill="#94A3B8" font-family="monospace" font-size="14">]</text>
+  
+</svg>

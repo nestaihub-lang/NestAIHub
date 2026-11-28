@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import ToolRenderer from '../../components/tools/ToolRenderer';
+import { toolsData, getToolBySlug, type ToolMeta } from '../../data/tools';
+import { toolCategories } from '../../data/categories';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return toolsData.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: ToolMeta;
+}
+
+const { tool } = Astro.props;
+const categoryObj = toolCategories.find((c) => c.slug === tool.category);
+const relatedTools = tool.relatedSlugs.map((s) => getToolBySlug(s)).filter(Boolean) as ToolMeta[];
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const relatedPosts = allPosts.filter((p) => tool.relatedArticles.includes(p.id));
+---
+
+<BaseLayout
+  title={`${tool.name} — Free Online Tool | NestAIHub`}
+  description={tool.shortDescription}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Tools', href: '/tools' },
+          ...(categoryObj ? [{ label: categoryObj.name, href: `/categories/${categoryObj.slug}` }] : []),
+          { label: tool.name },
+        ]}
+      />
+
+      <header style="margin-bottom: 1.75rem;">
+        <span class="badge" style="margin-bottom: 0.6rem;">{categoryObj?.name ?? 'Online Tool'}</span>
+        <h1 class="section-title" style="font-size: clamp(1.85rem, 3.2vw, 2.5rem);">{tool.name}</h1>
+        <p class="section-subtitle" style="max-width: 72ch;">{tool.intro}</p>
+      </header>
+
+      <ToolRenderer slug={tool.slug} client:load />
+
+      <AdSlot slotName={`tool-${tool.slug}`} />
+
+      <div class="grid grid-2" style="margin-top: 2.5rem;">
+        <section class="card">
+          <h2 style="margin-top: 0; font-size: 1.25rem;">How to Use {tool.name}</h2>
+          <ol style="padding-left: 1.25rem; color: var(--text-secondary); margin: 0;">
+            {tool.instructions.map((step) => (
+              <li style="margin-bottom: 0.45rem;">{step}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top: 0; font-size: 1.25rem;">Practical Example</h2>
+          {tool.examples.map((ex) => (
+            <div>
+              <p style="font-weight: 600; margin: 0 0 0.4rem;">{ex.label}</p>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 0.35rem;">
+                <strong>Input:</strong> <code>{ex.input}</code>
+              </p>
+              <p style="font-size: 0.88rem; color: var(--accent); margin: 0;">
+                <strong>Output:</strong> <code>{ex.output}</code>
+              </p>
+            </div>
+          ))}
+        </section>
+      </div>
+
+      <div class="grid grid-3" style="margin-top: 1.25rem;">
+        <section class="card">
+          <h2 style="margin-top: 0; font-size: 1.15rem;">Key Features</h2>
+          <ul style="padding-left: 1.2rem; color: var(--text-secondary); margin: 0;">
+            {tool.features.map((f) => <li style="margin-bottom: 0.35rem;">{f}</li>)}
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top: 0; font-size: 1.15rem;">Benefits</h2>
+          <ul style="padding-left: 1.2rem; color: var(--text-secondary); margin: 0;">
+            {tool.benefits.map((b) => <li style="margin-bottom: 0.35rem;">{b}</li>)}
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top: 0; font-size: 1.15rem;">Limitations</h2>
+          <ul style="padding-left: 1.2rem; color: var(--text-secondary); margin: 0;">
+            {tool.limitations.map((l) => <li style="margin-bottom: 0.35rem;">{l}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 1.5rem;">
+        <h2 style="margin-top: 0; font-size: 1.3rem;">Frequently Asked Questions</h2>
+        <div style="display: grid; gap: 1rem;">
+          {tool.faqs.map((faq) => (
+            <div>
+              <h3 style="margin: 0 0 0.25rem; font-size: 1.02rem;">{faq.question}</h3>
+              <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {relatedTools.length > 0 && (
+        <section style="margin-top: 2.5rem;">
+          <h2 class="section-title" style="font-size: 1.45rem; margin-bottom: 1rem;">Related Tools</h2>
+          <div class="grid grid-3">
+            {relatedTools.map((rel) => (
+              <article class="card card-hover">
+                <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">{rel.name}</h3>
+                <p style="margin: 0 0 0.9rem; font-size: 0.9rem; color: var(--text-secondary); flex: 1;">
+                  {rel.shortDescription}
+                </p>
+                <a href={`/tools/${rel.slug}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
+                  Open Tool <Icon name="arrow-right" size={14} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {relatedPosts.length > 0 && (
+        <section style="margin-top: 2rem;">
+          <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.85rem;">Related Guides</h2>
+          <div class="grid grid-2">
+            {relatedPosts.map((post) => (
+              <a href={`/blog/${post.id}`} class="card card-hover" style="color: inherit;">
+                <span class="badge" style="align-self: flex-start; margin-bottom: 0.45rem;">{post.data.category}</span>
+                <strong style="font-size: 1.02rem; margin-bottom: 0.25rem;">{post.data.title}</strong>
+                <span style="font-size: 0.88rem; color: var(--text-secondary);">{post.data.description}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </section>
+</BaseLayout>

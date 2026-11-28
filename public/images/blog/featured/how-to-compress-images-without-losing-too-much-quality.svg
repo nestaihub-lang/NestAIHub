@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="64" y="64" width="672" height="322" rx="18" fill="#FFFFFF"/>
+    <rect x="96" y="96" width="276" height="258" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="120" y="132" fill="#64748B" font-family="system-ui,sans-serif" font-size="14" font-weight="800">ORIGINAL PHOTO</text>
+    <text x="120" y="172" fill="#0F2744" font-family="system-ui,sans-serif" font-size="34" font-weight="800">1.20 MB</text>
+    <rect x="120" y="200" width="228" height="126" rx="8" fill="#CBD5E1"/>
+    <circle cx="176" cy="246" r="20" fill="#94A3B8"/>
+    <path d="M120 326l70-62 46 38 42-30 70 54H120z" fill="#64748B"/>
+    <path d="M388 225h28" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+    <path d="M406 213l12 12-12 12" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="428" y="96" width="276" height="258" rx="12" fill="#0F2744"/>
+    <text x="452" y="132" fill="#34D399" font-family="system-ui,sans-serif" font-size="14" font-weight="800">WEBP (80% QUALITY)</text>
+    <text x="452" y="172" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="34" font-weight="800">260 KB</text>
+    <rect x="452" y="200" width="228" height="126" rx="8" fill="#162D4D"/>
+    <circle cx="508" cy="246" r="20" fill="#10B981"/>
+    <path d="M452 326l70-62 46 38 42-30 70 54H452z" fill="#0D9468"/>
+  
+</svg>

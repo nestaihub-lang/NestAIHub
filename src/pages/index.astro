@@ -1,0 +1,378 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { siteConfig } from '../config/site';
+import { toolCategories } from '../data/categories';
+import { getToolBySlug, type ToolMeta } from '../data/tools';
+import { getCollection } from 'astro:content';
+
+const popularTools = siteConfig.popularToolSlugs.map((s) => getToolBySlug(s)).filter(Boolean) as ToolMeta[];
+const featuredTools = siteConfig.featuredToolSlugs.map((s) => getToolBySlug(s)).filter(Boolean) as ToolMeta[];
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const latestPosts = allPosts.slice(0, 3);
+const featuredGuides = allPosts.filter((p) => p.data.category === 'AI Guides' || p.data.category === 'Online Tools Tutorials').slice(0, 4);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout
+  title={`${siteConfig.name} — ${siteConfig.tagline}`}
+  description={siteConfig.description}
+>
+  {/* SECTION 2: HERO */}
+  <section class="section hero-section">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge" style="margin-bottom: 0.85rem;">{siteConfig.tagline}</span>
+        <h1 class="hero-title">Free Online Tools for Smarter Work</h1>
+        <p class="hero-subtitle">
+          Discover powerful free tools and practical AI resources to simplify your everyday tasks.
+        </p>
+
+        <form action="/tools" method="get" class="hero-search" role="search">
+          <label for="hero-tool-search" class="sr-only">Search tools</label>
+          <input
+            id="hero-tool-search"
+            type="search"
+            name="q"
+            class="input"
+            placeholder="Search 20 free tools (e.g. Word Counter, JSON, Image Compressor)..."
+          />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <div class="hero-ctas">
+          <a href="/tools" class="btn btn-primary">
+            Explore Tools <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/blog" class="btn btn-outline">
+            Browse Articles
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="/images/hero-illustration.svg"
+          alt="NestAIHub browser-based productivity tools workspace illustration"
+          width="520"
+          height="380"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 3: POPULAR TOOLS */}
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Popular Tools</h2>
+          <p class="section-subtitle">Fast, browser-based utilities ready to use with zero sign-up.</p>
+        </div>
+        <a href="/tools" class="btn btn-outline btn-sm">View All 20 Tools &rarr;</a>
+      </div>
+
+      <div class="grid grid-3">
+        {popularTools.map((tool) => (
+          <article class="card card-hover">
+            <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem;">
+              <span class="badge" style="padding: 0.45rem;">
+                <Icon name={tool.icon} size={18} />
+              </span>
+              <h3 style="margin: 0; font-size: 1.1rem;">{tool.name}</h3>
+            </div>
+            <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.92rem; flex: 1;">
+              {tool.shortDescription}
+            </p>
+            <a href={`/tools/${tool.slug}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
+              Open Tool <Icon name="arrow-right" size={14} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 4: BROWSE CATEGORIES */}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Browse Categories</h2>
+          <p class="section-subtitle">Find tools and AI guides organized by your workflow.</p>
+        </div>
+        <a href="/categories" class="btn btn-outline btn-sm">All Categories &rarr;</a>
+      </div>
+
+      <div class="grid grid-3">
+        {toolCategories.map((cat) => (
+          <a href={`/categories/${cat.slug}`} class="card card-hover" style="color: inherit;">
+            <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.55rem;">
+              <span class="badge" style="padding: 0.45rem;">
+                <Icon name={cat.icon} size={18} />
+              </span>
+              <h3 style="margin: 0; font-size: 1.1rem;">{cat.name}</h3>
+            </div>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">{cat.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 5: FEATURED TOOLS */}
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Tools</h2>
+          <p class="section-subtitle">Practical utilities for developers, writers, and SEO workflows.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        {featuredTools.map((tool) => (
+          <article class="card card-hover">
+            <h3 style="margin: 0 0 0.5rem; font-size: 1.06rem;">{tool.name}</h3>
+            <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.9rem; flex: 1;">
+              {tool.shortDescription}
+            </p>
+            <a href={`/tools/${tool.slug}`} class="btn btn-primary btn-sm" style="align-self: flex-start;">
+              Open Tool
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <AdSlot slotName="homepage-mid" />
+    </div>
+  </section>
+
+  {/* SECTION 6: LATEST ARTICLES */}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Latest Articles</h2>
+          <p class="section-subtitle">Original guides on AI productivity, SEO basics, and web utilities.</p>
+        </div>
+        <a href="/blog" class="btn btn-outline btn-sm">All Articles &rarr;</a>
+      </div>
+
+      <div class="grid grid-3">
+        {latestPosts.map((post) => (
+          <article class="card card-hover">
+            <div class="blog-thumb-wrap">
+              <img
+                src={post.data.featuredImage}
+                alt={post.data.featuredImageAlt ?? post.data.title}
+                loading="lazy"
+              />
+            </div>
+            <span class="badge" style="align-self: flex-start; margin-bottom: 0.5rem;">{post.data.category}</span>
+            <h3 style="margin: 0 0 0.45rem; font-size: 1.1rem; line-height: 1.35;">
+              <a href={`/blog/${post.id}`} style="color: var(--text-primary);">{post.data.title}</a>
+            </h3>
+            <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.9rem; flex: 1;">
+              {post.data.description}
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--text-muted);">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+              <a href={`/blog/${post.id}`} style="font-weight: 600;">Read More &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 7: WHY CHOOSE NESTAIHUB */}
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Why Choose {siteConfig.name}</h2>
+          <p class="section-subtitle">Designed for speed, clarity, and everyday reliability.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card">
+          <span class="badge" style="align-self: flex-start; margin-bottom: 0.65rem;"><Icon name="check" size={16} /></span>
+          <h3 style="margin: 0 0 0.4rem; font-size: 1.06rem;">Free to Use</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.91rem;">
+            All 20 tools and educational guides are completely free with no account registration or paywalls.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge" style="align-self: flex-start; margin-bottom: 0.65rem;"><Icon name="zap" size={16} /></span>
+          <h3 style="margin: 0 0 0.4rem; font-size: 1.06rem;">Simple and Easy</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.91rem;">
+            Clean interfaces with clear inputs, instant feedback, and one-click copy or download buttons.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge" style="align-self: flex-start; margin-bottom: 0.65rem;"><Icon name="shield" size={16} /></span>
+          <h3 style="margin: 0 0 0.4rem; font-size: 1.06rem;">Privacy-Friendly Processing</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.91rem;">
+            Text, JSON, CSV, and image tools run locally inside your browser—files are not uploaded to external servers.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge" style="align-self: flex-start; margin-bottom: 0.65rem;"><Icon name="book" size={16} /></span>
+          <h3 style="margin: 0 0 0.4rem; font-size: 1.06rem;">Useful Online Resources</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.91rem;">
+            Step-by-step tutorials and honest AI guides help you apply each tool effectively.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 8: HOW IT WORKS */}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">Get results in three simple steps.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="badge" style="align-self: flex-start; margin-bottom: 0.6rem;">Step 1</span>
+          <h3 style="margin: 0 0 0.4rem; font-size: 1.08rem;">Choose a Tool</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+            Use the search bar or browse categories to open the exact writing, SEO, image, or calculator tool you need.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge" style="align-self: flex-start; margin-bottom: 0.6rem;">Step 2</span>
+          <h3 style="margin: 0 0 0.4rem; font-size: 1.08rem;">Process Locally</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+            Paste your text, enter values, or select an image. Calculations and conversions happen right in your browser.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge" style="align-self: flex-start; margin-bottom: 0.6rem;">Step 3</span>
+          <h3 style="margin: 0 0 0.4rem; font-size: 1.08rem;">Copy or Download</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+            Copy clean output to your clipboard or download converted JSON, compressed images, and QR codes instantly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 9: FEATURED GUIDES */}
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Guides</h2>
+          <p class="section-subtitle">Practical tutorials to help you work smarter.</p>
+        </div>
+        <a href="/blog" class="btn btn-outline btn-sm">Explore Blog &rarr;</a>
+      </div>
+
+      <div class="grid grid-2">
+        {featuredGuides.map((guide) => (
+          <a href={`/blog/${guide.id}`} class="card card-hover" style="color: inherit;">
+            <span class="badge" style="align-self: flex-start; margin-bottom: 0.5rem;">{guide.data.category}</span>
+            <h3 style="margin: 0 0 0.4rem; font-size: 1.12rem;">{guide.data.title}</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">{guide.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 10: FAQ */}
+  <section class="section">
+    <div class="container" style="max-width: 860px;">
+      <h2 class="section-title" style="text-align: center; margin-bottom: 1.75rem;">Frequently Asked Questions</h2>
+      <div style="display: grid; gap: 1rem;">
+        <div class="card">
+          <h3 style="margin: 0 0 0.35rem; font-size: 1.05rem;">Are all tools on NestAIHub really free?</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.93rem;">
+            Yes. Every tool and educational article on NestAIHub is free to use without subscriptions, accounts, or hidden usage caps.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin: 0 0 0.35rem; font-size: 1.05rem;">Are my images or text uploaded to a server?</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.93rem;">
+            No. All 20 tools run client-side inside your web browser. Your text, JSON, CSV files, and images stay on your device.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin: 0 0 0.35rem; font-size: 1.05rem;">Do the tools work on mobile phones and tablets?</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.93rem;">
+            Yes. Every tool, article, and navigation menu is responsive and tested across desktop, tablet, and mobile screen sizes.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin: 0 0 0.35rem; font-size: 1.05rem;">Does NestAIHub remember my Dark or Light theme choice?</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.93rem;">
+            Yes. Your selected theme is saved in your browser's localStorage and automatically applied on future visits without flashing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .hero-title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+  .hero-subtitle {
+    margin: 0 0 1.5rem;
+    font-size: 1.12rem;
+    color: var(--text-secondary);
+    max-width: 54ch;
+  }
+  .hero-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    max-width: 540px;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero-media {
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-media {
+      order: -1;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+</style>

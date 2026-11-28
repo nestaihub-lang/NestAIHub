@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { toolsData } from '../../data/tools';
+import { toolCategories } from '../../data/categories';
+---
+
+<BaseLayout
+  title="All 20 Free Online Tools | NestAIHub"
+  description="Browse all 20 free browser-based online tools at NestAIHub for writing, SEO, JSON/CSV development, image editing, and everyday calculations."
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'All Tools' }]} />
+      <h1 class="section-title" style="font-size: clamp(1.85rem, 3vw, 2.5rem);">All Free Online Tools</h1>
+      <p class="section-subtitle" style="max-width: 65ch; margin-bottom: 1.75rem;">
+        Every tool runs locally in your web browser with zero sign-up, zero paid APIs, and instant results.
+      </p>
+
+      <div class="card" style="margin-bottom: 2rem;">
+        <div class="grid grid-2" style="align-items: end;">
+          <div>
+            <label for="tools-filter-q" class="label">Search Tools</label>
+            <input
+              id="tools-filter-q"
+              type="search"
+              class="input"
+              placeholder="Search by tool name or keyword (e.g. JSON, image, word)..."
+            />
+          </div>
+          <div>
+            <label for="tools-filter-cat" class="label">Filter by Category</label>
+            <select id="tools-filter-cat" class="select">
+              <option value="all">All Categories ({toolsData.length})</option>
+              {toolCategories
+                .filter((c) => c.slug !== 'ai-tools')
+                .map((cat) => (
+                  <option value={cat.slug}>{cat.name}</option>
+                ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="tools-grid" class="grid grid-3">
+        {toolsData.map((tool) => (
+          <article
+            class="card card-hover tool-card-item"
+            data-name={tool.name.toLowerCase()}
+            data-desc={tool.shortDescription.toLowerCase()}
+            data-cats={tool.categories.join(',')}
+          >
+            <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem;">
+              <span class="badge" style="padding: 0.45rem;">
+                <Icon name={tool.icon} size={18} />
+              </span>
+              <h2 style="margin: 0; font-size: 1.12rem;">{tool.name}</h2>
+            </div>
+            <p style="margin: 0 0 1.1rem; color: var(--text-secondary); font-size: 0.93rem; flex: 1;">
+              {tool.shortDescription}
+            </p>
+            <a href={`/tools/${tool.slug}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
+              Open Tool <Icon name="arrow-right" size={15} />
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <p id="tools-empty" class="alert alert-warning" hidden style="margin-top: 1.5rem;">
+        No tools matched your search. Try another keyword or reset the category filter.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const qInput = document.getElementById('tools-filter-q');
+      const catSelect = document.getElementById('tools-filter-cat');
+      const cards = Array.from(document.querySelectorAll('.tool-card-item'));
+      const emptyMsg = document.getElementById('tools-empty');
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q') || '';
+      if (initialQ && qInput) qInput.value = initialQ;
+
+      function filterTools() {
+        const q = (qInput?.value || '').trim().toLowerCase();
+        const cat = catSelect?.value || 'all';
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const name = card.getAttribute('data-name') || '';
+          const desc = card.getAttribute('data-desc') || '';
+          const cats = (card.getAttribute('data-cats') || '').split(',');
+          const matchQ = !q || name.includes(q) || desc.includes(q);
+          const matchCat = cat === 'all' || cats.includes(cat);
+          const show = matchQ && matchCat;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible++;
+        });
+
+        if (emptyMsg) {
+          if (visible === 0) emptyMsg.removeAttribute('hidden');
+          else emptyMsg.setAttribute('hidden', '');
+        }
+      }
+
+      qInput?.addEventListener('input', filterTools);
+      catSelect?.addEventListener('change', filterTools);
+      filterTools();
+    })();
+  </script>
+</BaseLayout>

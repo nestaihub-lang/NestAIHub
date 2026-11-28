@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${siteConfig.name}`}
+  description={`Privacy Policy for ${siteConfig.name}, explaining local browser processing, cookies, and user choices.`}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+      <div class="prose">
+        <h1>Privacy Policy</h1>
+        <p><em>Last updated: November 28, 2026</em></p>
+        <p>
+          This Privacy Policy explains how {siteConfig.name} ({siteConfig.url}) handles information when you visit our website or use our free online tools.
+        </p>
+
+        <h2>1. Local Browser Processing</h2>
+        <p>
+          All 20 online tools on {siteConfig.name} are designed to execute locally inside your web browser using JavaScript and browser-native APIs (such as the HTML5 Canvas API and Web Crypto API). Text you paste, JSON/CSV data you convert, and images you resize or compress are processed on your own device and are not uploaded to {siteConfig.name} servers.
+        </p>
+
+        <h2>2. Theme Preference Storage</h2>
+        <p>
+          When you toggle between Light Mode and Dark Mode, your preference is stored locally in your browser's <code>localStorage</code> under the key <code>nestaihub-theme</code> so the site remembers your choice on future visits.
+        </p>
+
+        <h2>3. Server Logs</h2>
+        <p>
+          Like most websites, our static hosting provider may automatically record standard technical request logs (such as IP address, browser type, and requested URL) for security, uptime, and abuse prevention.
+        </p>
+
+        <h2>4. Analytics and Advertising Technologies</h2>
+        <p>
+          {siteConfig.name} does not run third-party advertising scripts or analytics trackers unless explicitly enabled by the website owner. If Google Analytics or Google AdSense is enabled in the future, those services may use cookies or similar identifiers to measure traffic or serve ads in accordance with Google's privacy policies and applicable consent requirements.
+        </p>
+
+        <h2>5. Third-Party Links</h2>
+        <p>
+          Our articles may link to external websites for reference. We are not responsible for the privacy practices of external sites.
+        </p>
+
+        <h2>6. Contact</h2>
+        <p>
+          If you have questions about this Privacy Policy, please contact us at <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

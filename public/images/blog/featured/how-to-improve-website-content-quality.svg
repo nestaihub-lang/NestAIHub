@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="72" y="56" width="656" height="338" rx="18" fill="#162D4D" stroke="#2D4A73" stroke-width="2"/>
+    <text x="112" y="106" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="22" font-weight="800">Editorial Content Quality Checklist</text>
+    <rect x="112" y="136" width="576" height="50" rx="10" fill="#0B192E"/>
+    <circle cx="144" cy="161" r="11" fill="#10B981"/>
+    <text x="172" y="167" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="600">Answers Real Reader Questions Directly</text>
+    <rect x="112" y="200" width="576" height="50" rx="10" fill="#0B192E"/>
+    <circle cx="144" cy="225" r="11" fill="#10B981"/>
+    <text x="172" y="231" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="600">Clear H1 → H2 → H3 Heading Hierarchy</text>
+    <rect x="112" y="264" width="576" height="50" rx="10" fill="#0B192E"/>
+    <circle cx="144" cy="289" r="11" fill="#10B981"/>
+    <text x="172" y="295" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="600">Verified Facts &amp; Honest Transparency</text>
+    <text x="112" y="356" fill="#34D399" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Clarity &amp; Usefulness Over Artificial Word Count</text>
+  
+</svg>

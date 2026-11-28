@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`Cookie Policy | ${siteConfig.name}`}
+  description={`Cookie Policy for ${siteConfig.name}, detailing local storage and optional analytics or advertising cookies.`}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Cookie Policy' }]} />
+      <div class="prose">
+        <h1>Cookie Policy</h1>
+        <p><em>Last updated: November 28, 2026</em></p>
+        <p>
+          This Cookie Policy explains how {siteConfig.name} uses browser storage and cookies.
+        </p>
+
+        <h2>1. Essential Browser Storage (No Tracking)</h2>
+        <p>
+          {siteConfig.name} uses your browser's <code>localStorage</code> solely to remember your Light Mode or Dark Mode preference (<code>nestaihub-theme</code>). This preference stays on your device and is not used to track you across websites.
+        </p>
+
+        <h2>2. Analytics Cookies (When Enabled)</h2>
+        <p>
+          If the website owner enables Google Analytics in the site configuration, analytics cookies may be set to understand aggregate page visits and improve site performance. Currently, analytics is {siteConfig.googleAnalyticsId ? 'enabled' : 'not enabled'}.
+        </p>
+
+        <h2>3. Advertising Cookies (When Enabled)</h2>
+        <p>
+          If Google AdSense is enabled in the future after publisher approval, Google and its partners may use cookies to serve and measure advertisements. Currently, AdSense advertising is {siteConfig.adsensePublisherId ? 'enabled' : 'not enabled'}.
+        </p>
+
+        <h2>4. Managing Your Choices</h2>
+        <p>
+          You can clear or block cookies and localStorage at any time through your web browser settings.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

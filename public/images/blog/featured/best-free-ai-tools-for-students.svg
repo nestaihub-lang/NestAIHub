@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="70" y="60" width="660" height="330" rx="18" fill="#F8FAFC"/>
+    <rect x="70" y="60" width="660" height="64" rx="18" fill="#162D4D"/>
+    <text x="104" y="100" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="20" font-weight="800">Student Study &amp; Productivity Toolkit</text>
+    <rect x="104" y="152" width="184" height="204" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="124" y="174" width="40" height="40" rx="10" fill="#10B981" fill-opacity="0.15"/>
+    <text x="136" y="201" fill="#0D9468" font-family="system-ui,sans-serif" font-size="18" font-weight="800">1</text>
+    <text x="124" y="242" fill="#0F2744" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Study Tutor</text>
+    <text x="124" y="268" fill="#64748B" font-family="system-ui,sans-serif" font-size="13">Explain concepts</text>
+    <text x="124" y="288" fill="#64748B" font-family="system-ui,sans-serif" font-size="13">&amp; practice quizzes</text>
+    <rect x="308" y="152" width="184" height="204" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="328" y="174" width="40" height="40" rx="10" fill="#10B981" fill-opacity="0.15"/>
+    <text x="340" y="201" fill="#0D9468" font-family="system-ui,sans-serif" font-size="18" font-weight="800">2</text>
+    <text x="328" y="242" fill="#0F2744" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Note Summary</text>
+    <text x="328" y="268" fill="#64748B" font-family="system-ui,sans-serif" font-size="13">Organize sources</text>
+    <text x="328" y="288" fill="#64748B" font-family="system-ui,sans-serif" font-size="13">&amp; lecture outlines</text>
+    <rect x="512" y="152" width="184" height="204" rx="12" fill="#0F2744"/>
+    <rect x="532" y="174" width="40" height="40" rx="10" fill="#10B981"/>
+    <text x="544" y="201" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="18" font-weight="800">3</text>
+    <text x="532" y="242" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Browser Tools</text>
+    <text x="532" y="268" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="13">Word Counter &amp;</text>
+    <text x="532" y="288" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="13">Marks Calculator</text>
+  
+</svg>

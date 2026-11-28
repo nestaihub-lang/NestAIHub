@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { siteConfig } from '../../config/site';
+import { getToolBySlug, type ToolMeta } from '../../data/tools';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const relatedPosts = allPosts
+  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 3);
+
+const relatedTools = post.data.relatedTools.map((s) => getToolBySlug(s)).filter(Boolean) as ToolMeta[];
+
+const articleUrl = `${siteConfig.url}/blog/${post.id}`;
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  image: `${siteConfig.url}${post.data.featuredImage}`,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: {
+    '@type': 'Organization',
+    name: post.data.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteConfig.url}/favicon.svg`,
+    },
+  },
+  mainEntityOfPage: articleUrl,
+};
+---
+
+<BaseLayout
+  title={post.data.seoTitle ?? `${post.data.title} | ${siteConfig.name}`}
+  description={post.data.description}
+  ogType="article"
+  ogImage={post.data.featuredImage}
+  schema={articleSchema}
+>
+  <article class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Blog', href: '/blog' },
+          { label: post.data.title },
+        ]}
+      />
+
+      <header style="max-width: 78ch; margin-bottom: 1.75rem;">
+        <span class="badge" style="margin-bottom: 0.65rem;">{post.data.category}</span>
+        <h1 style="margin: 0 0 0.75rem; font-size: clamp(1.85rem, 3.2vw, 2.55rem); line-height: 1.2;">
+          {post.data.title}
+        </h1>
+        <p style="color: var(--text-secondary); font-size: 1.08rem; margin: 0 0 1rem;">
+          {post.data.description}
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.88rem; color: var(--text-muted);">
+          <span>By <strong>{post.data.author}</strong></span>
+          <span>&middot;</span>
+          <span>Published: <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></span>
+          {post.data.updatedDate && (
+            <>
+              <span>&middot;</span>
+              <span>Updated: <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time></span>
+            </>
+          )}
+          <span>&middot;</span>
+          <span>{post.data.readingTime}</span>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure">
+        <img
+          src={post.data.featuredImage}
+          alt={post.data.featuredImageAlt ?? post.data.title}
+          loading="eager"
+        />
+      </figure>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <AdSlot slotName={`article-${post.id}`} />
+
+      <div class="card" style="max-width: 78ch; margin-top: 2rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <strong>Share this article:</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <a
+              class="btn btn-secondary btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(articleUrl)}`}
+            >
+              Share on X
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`}
+            >
+              LinkedIn
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl)}`}
+            >
+              Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {relatedTools.length > 0 && (
+        <section style="margin-top: 2.5rem; max-width: 78ch;">
+          <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.85rem;">Try Related Free Tools</h2>
+          <div class="grid grid-2">
+            {relatedTools.map((tool) => (
+              <a href={`/tools/${tool.slug}`} class="card card-hover" style="color: inherit;">
+                <strong style="font-size: 1.05rem; margin-bottom: 0.3rem;">{tool.name}</strong>
+                <span style="font-size: 0.9rem; color: var(--text-secondary);">{tool.shortDescription}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {relatedPosts.length > 0 && (
+        <section style="margin-top: 2.5rem;">
+          <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.85rem;">Related Articles</h2>
+          <div class="grid grid-3">
+            {relatedPosts.map((rel) => (
+              <article class="card card-hover">
+                <span class="badge" style="align-self: flex-start; margin-bottom: 0.5rem;">{rel.data.category}</span>
+                <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">
+                  <a href={`/blog/${rel.id}`} style="color: var(--text-primary);">{rel.data.title}</a>
+                </h3>
+                <p style="margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--text-secondary); flex: 1;">
+                  {rel.data.description}
+                </p>
+                <a href={`/blog/${rel.id}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
+                  Read More <Icon name="arrow-right" size={14} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none">
+    <rect width="800" height="400" rx="14" fill="#F8FAFC"/>
+    <rect width="800" height="72" rx="14" fill="#0F2744"/>
+    <text x="40" y="44" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="20" font-weight="800">3-Step Everyday AI + Browser Workflow</text>
+    
+        <rect x="70" y="112" width="204" height="240" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="90" y="136" width="74" height="28" rx="14" fill="#10B981" fill-opacity="0.16"/>
+        <text x="104" y="155" fill="#0D9468" font-family="system-ui,sans-serif" font-size="12" font-weight="800">STEP 1</text>
+        <text x="90" y="198" fill="#0F2744" font-family="system-ui,sans-serif" font-size="17" font-weight="800">Clean Input</text>
+        <text x="90" y="230" fill="#475569" font-family="system-ui,sans-serif" font-size="13">Strip extra spaces and</text>
+        <text x="90" y="252" fill="#475569" font-family="system-ui,sans-serif" font-size="13">blank lines from notes.</text>
+        <rect x="90" y="288" width="164" height="38" rx="8" fill="#0F2744"/>
+        <text x="104" y="312" fill="#34D399" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Use Text Cleaner</text>
+      
+        <rect x="298" y="112" width="204" height="240" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="318" y="136" width="74" height="28" rx="14" fill="#10B981" fill-opacity="0.16"/>
+        <text x="332" y="155" fill="#0D9468" font-family="system-ui,sans-serif" font-size="12" font-weight="800">STEP 2</text>
+        <text x="318" y="198" fill="#0F2744" font-family="system-ui,sans-serif" font-size="17" font-weight="800">Focused Prompt</text>
+        <text x="318" y="230" fill="#475569" font-family="system-ui,sans-serif" font-size="13">Define audience, goal,</text>
+        <text x="318" y="252" fill="#475569" font-family="system-ui,sans-serif" font-size="13">and output length.</text>
+        <rect x="318" y="288" width="164" height="38" rx="8" fill="#0F2744"/>
+        <text x="332" y="312" fill="#34D399" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Clear Constraints</text>
+      
+        <rect x="526" y="112" width="204" height="240" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="546" y="136" width="74" height="28" rx="14" fill="#10B981" fill-opacity="0.16"/>
+        <text x="560" y="155" fill="#0D9468" font-family="system-ui,sans-serif" font-size="12" font-weight="800">STEP 3</text>
+        <text x="546" y="198" fill="#0F2744" font-family="system-ui,sans-serif" font-size="17" font-weight="800">Local Review</text>
+        <text x="546" y="230" fill="#475569" font-family="system-ui,sans-serif" font-size="13">Fact-check and verify</text>
+        <text x="546" y="252" fill="#475569" font-family="system-ui,sans-serif" font-size="13">word count locally.</text>
+        <rect x="546" y="288" width="164" height="38" rx="8" fill="#0F2744"/>
+        <text x="560" y="312" fill="#34D399" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Use Word Counter</text>
+      
+  </svg>

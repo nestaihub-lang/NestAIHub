@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { blogCategories } from '../../data/categories';
+import { getCollection } from 'astro:content';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const featuredPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout
+  title="Blog & AI Educational Guides | NestAIHub"
+  description="Read practical tutorials, AI guides, comparisons, and productivity articles on NestAIHub."
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
+      <h1 class="section-title" style="font-size: clamp(1.85rem, 3vw, 2.5rem);">NestAIHub Blog &amp; Guides</h1>
+      <p class="section-subtitle" style="max-width: 68ch; margin-bottom: 2rem;">
+        Practical guides on AI workflows, prompt writing, student learning, small business productivity, SEO, and developer utilities.
+      </p>
+
+      {featuredPost && (
+        <article class="card" style="margin-bottom: 2.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center;">
+          <div class="blog-thumb-wrap" style="margin-bottom: 0;">
+            <img
+              src={featuredPost.data.featuredImage}
+              alt={featuredPost.data.featuredImageAlt ?? featuredPost.data.title}
+              loading="eager"
+            />
+          </div>
+          <div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.65rem;">
+              <span class="badge">Featured</span>
+              <span class="badge">{featuredPost.data.category}</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">
+                {formatDate(featuredPost.data.pubDate)} &middot; {featuredPost.data.readingTime}
+              </span>
+            </div>
+            <h2 style="margin: 0 0 0.6rem; font-size: 1.5rem;">
+              <a href={`/blog/${featuredPost.id}`} style="color: var(--text-primary);">
+                {featuredPost.data.title}
+              </a>
+            </h2>
+            <p style="margin: 0 0 1.1rem; color: var(--text-secondary);">
+              {featuredPost.data.description}
+            </p>
+            <a href={`/blog/${featuredPost.id}`} class="btn btn-primary btn-sm">
+              Read Featured Article <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
+        </article>
+      )}
+
+      <div class="card" style="margin-bottom: 2rem;">
+        <div class="grid grid-2" style="align-items: end;">
+          <div>
+            <label for="blog-search" class="label">Search Articles</label>
+            <input
+              id="blog-search"
+              type="search"
+              class="input"
+              placeholder="Search titles or topics (e.g. JSON, prompts, students)..."
+            />
+          </div>
+          <div>
+            <label for="blog-category" class="label">Filter by Category</label>
+            <select id="blog-category" class="select">
+              <option value="all">All Categories ({allPosts.length})</option>
+              {blogCategories.map((cat) => (
+                <option value={cat}>{cat}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="blog-grid" class="grid grid-3">
+        {allPosts.map((post) => (
+          <article
+            class="card card-hover blog-card-item"
+            data-title={post.data.title.toLowerCase()}
+            data-desc={post.data.description.toLowerCase()}
+            data-cat={post.data.category}
+          >
+            <div class="blog-thumb-wrap">
+              <img
+                src={post.data.featuredImage}
+                alt={post.data.featuredImageAlt ?? post.data.title}
+                loading="lazy"
+              />
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <span class="badge">{post.data.category}</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">{post.data.readingTime}</span>
+            </div>
+            <h2 style="margin: 0 0 0.5rem; font-size: 1.12rem; line-height: 1.35;">
+              <a href={`/blog/${post.id}`} style="color: var(--text-primary);">{post.data.title}</a>
+            </h2>
+            <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.91rem; flex: 1;">
+              {post.data.description}
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--text-muted);">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+              <a href={`/blog/${post.id}`} style="font-weight: 600;">Read More &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="blog-empty" class="alert alert-warning" hidden style="margin-top: 1.5rem;">
+        No articles matched your search or category filter.
+      </p>
+
+      <div id="blog-pagination" class="tool-controls" style="justify-content: center; margin-top: 2rem;"></div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const searchInput = document.getElementById('blog-search');
+      const catSelect = document.getElementById('blog-category');
+      const cards = Array.from(document.querySelectorAll('.blog-card-item'));
+      const emptyMsg = document.getElementById('blog-empty');
+      const paginationEl = document.getElementById('blog-pagination');
+      const pageSize = 9;
+      let currentPage = 1;
+
+      function render() {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const cat = catSelect?.value || 'all';
+        const matched = cards.filter((card) => {
+          const t = card.getAttribute('data-title') || '';
+          const d = card.getAttribute('data-desc') || '';
+          const c = card.getAttribute('data-cat') || '';
+          return (!q || t.includes(q) || d.includes(q)) && (cat === 'all' || c === cat);
+        });
+
+        const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+        if (currentPage > totalPages) currentPage = 1;
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+
+        cards.forEach((c) => (c.style.display = 'none'));
+        matched.slice(start, end).forEach((c) => (c.style.display = 'flex'));
+
+        if (emptyMsg) {
+          if (matched.length === 0) emptyMsg.removeAttribute('hidden');
+          else emptyMsg.setAttribute('hidden', '');
+        }
+
+        if (paginationEl) {
+          paginationEl.innerHTML = '';
+          if (totalPages > 1) {
+            for (let p = 1; p <= totalPages; p++) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.textContent = String(p);
+              btn.className = p === currentPage ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+              btn.addEventListener('click', function () {
+                currentPage = p;
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              });
+              paginationEl.appendChild(btn);
+            }
+          }
+        }
+      }
+
+      searchInput?.addEventListener('input', function () {
+        currentPage = 1;
+        render();
+      });
+      catSelect?.addEventListener('change', function () {
+        currentPage = 1;
+        render();
+      });
+      render();
+    })();
+  </script>
+</BaseLayout>

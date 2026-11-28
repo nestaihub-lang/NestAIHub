@@ -1,0 +1,304 @@
+---
+import { navLinks, siteConfig } from '../config/site';
+import Icon from './Icon.astro';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href + '/');
+}
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-logo" aria-label={`${siteConfig.name} Home`}>
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#0F2744" />
+        <path d="M18 44V20L32 34L46 20V44" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="32" cy="18" r="5" fill="#10B981" />
+        <circle cx="18" cy="44" r="3.5" fill="#10B981" />
+        <circle cx="46" cy="44" r="3.5" fill="#10B981" />
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">{siteConfig.name}</span>
+        <span class="brand-tag">{siteConfig.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={['nav-link', { active: isActive(link.href) }]}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <form action="/tools" method="get" class="header-search" role="search">
+        <label for="header-tool-search" class="sr-only">Search tools</label>
+        <input
+          id="header-tool-search"
+          type="search"
+          name="q"
+          placeholder="Search tools..."
+          class="header-search-input"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Submit tool search">
+          <Icon name="search" size={16} />
+        </button>
+      </form>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="icon-btn theme-toggle-btn"
+        aria-label="Toggle dark or light mode"
+        title="Toggle theme"
+      >
+        <span class="icon-sun"><Icon name="sun" size={18} /></span>
+        <span class="icon-moon"><Icon name="moon" size={18} /></span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="icon-btn mobile-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <div class="container mobile-nav-inner">
+      <form action="/tools" method="get" class="mobile-search" role="search">
+        <label for="mobile-tool-search" class="sr-only">Search tools</label>
+        <input
+          id="mobile-tool-search"
+          type="search"
+          name="q"
+          placeholder="Search free tools..."
+          class="input"
+        />
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      </form>
+      <nav aria-label="Mobile Navigation" class="mobile-links">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={['mobile-link', { active: isActive(link.href) }]}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(8px);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 68px;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .brand-tag {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav-link {
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .header-search-input {
+    width: 175px;
+    padding: 0.42rem 2rem 0.42rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+  }
+  .header-search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    width: 210px;
+  }
+  .header-search-btn {
+    position: absolute;
+    right: 0.45rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    padding: 0.2rem;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  /* Show sun in dark mode (to switch to light), moon in light mode (to switch to dark) */
+  :global([data-theme='light']) .icon-sun,
+  :global(:root:not([data-theme='dark'])) .icon-sun {
+    display: none;
+  }
+  :global([data-theme='dark']) .icon-sun {
+    display: inline-flex;
+  }
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
+  }
+  :global([data-theme='light']) .icon-moon {
+    display: inline-flex;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+  }
+  .mobile-nav {
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    padding: 1rem 0 1.25rem;
+  }
+  .mobile-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mobile-link {
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .mobile-link.active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  @media (max-width: 1024px) {
+    .header-search {
+      display: none;
+    }
+  }
+  @media (max-width: 820px) {
+    .desktop-nav {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('nestaihub-theme', next);
+        } catch (e) {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', function () {
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script>

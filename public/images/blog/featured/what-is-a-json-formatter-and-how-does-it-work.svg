@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="64" y="56" width="672" height="338" rx="16" fill="#0B192E" stroke="#2D4A73" stroke-width="2"/>
+    <circle cx="100" cy="88" r="7" fill="#EF4444"/>
+    <circle cx="124" cy="88" r="7" fill="#F59E0B"/>
+    <circle cx="148" cy="88" r="7" fill="#10B981"/>
+    <text x="180" y="93" fill="#94A3B8" font-family="monospace" font-size="14">data.json — Validated</text>
+    <rect x="96" y="116" width="608" height="244" rx="10" fill="#132642"/>
+    <text x="124" y="156" fill="#94A3B8" font-family="monospace" font-size="20">{</text>
+    <text x="154" y="192" fill="#34D399" font-family="monospace" font-size="20">"brand":</text>
+    <text x="274" y="192" fill="#FFFFFF" font-family="monospace" font-size="20">"NestAIHub",</text>
+    <text x="154" y="228" fill="#34D399" font-family="monospace" font-size="20">"tools":</text>
+    <text x="274" y="228" fill="#FBBF24" font-family="monospace" font-size="20">20,</text>
+    <text x="154" y="264" fill="#34D399" font-family="monospace" font-size="20">"valid":</text>
+    <text x="274" y="264" fill="#38BDF8" font-family="monospace" font-size="20">true</text>
+    <text x="124" y="300" fill="#94A3B8" font-family="monospace" font-size="20">}</text>
+    <rect x="524" y="294" width="150" height="40" rx="8" fill="#10B981"/>
+    <text x="550" y="319" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Valid JSON ✓</text>
+  
+</svg>

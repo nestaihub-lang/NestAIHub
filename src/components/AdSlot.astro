@@ -1,0 +1,25 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  slotName?: string;
+}
+
+const { slotName = 'default' } = Astro.props;
+const showAd = siteConfig.enableAdSlots && Boolean(siteConfig.adsensePublisherId);
+---
+
+{showAd && (
+  <aside class="ad-slot" aria-label={`Advertisement (${slotName})`} data-ad-slot={slotName}>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={siteConfig.adsensePublisherId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

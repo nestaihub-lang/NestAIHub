@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`About Us | ${siteConfig.name}`}
+  description={`Learn about ${siteConfig.name}, our mission to provide free browser-based productivity tools, and our educational AI resources.`}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
+      <div class="prose">
+        <h1>About {siteConfig.name}</h1>
+        <p>
+          <strong>{siteConfig.name}</strong> ({siteConfig.tagline}) is an independent online platform offering free, browser-based productivity utilities and practical educational articles on artificial intelligence, SEO, writing, and web development.
+        </p>
+
+        <h2>Our Mission</h2>
+        <p>
+          Many everyday digital tasks—counting words, formatting JSON, converting CSV files, resizing images, or generating a QR code—do not require expensive subscriptions or complicated software. Our mission is to make those essential utilities fast, accessible, and easy to use for students, writers, developers, and small businesses.
+        </p>
+
+        <h2>What We Offer</h2>
+        <ul>
+          <li><strong>20 Free Online Tools:</strong> Covering text editing, SEO checks, developer formatting, local image processing, and everyday calculators.</li>
+          <li><strong>Local Browser Processing:</strong> Tools run directly in your web browser so your text, data, and images stay on your device.</li>
+          <li><strong>Educational Blog:</strong> Original tutorials, guides, and comparisons written in clear, plain language.</li>
+        </ul>
+
+        <h2>Commitment to Helpful Information</h2>
+        <p>
+          We focus on accuracy, transparency, and practical usefulness. Every tool page documents its features as well as its limitations, and our articles clearly distinguish verified product capabilities from general editorial guidance.
+        </p>
+
+        <p>
+          Have feedback or a suggestion for a new tool? Visit our <a href="/contact">Contact Us</a> page.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

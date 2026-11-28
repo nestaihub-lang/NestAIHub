@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#0F2744"/>
+  
+    <rect x="64" y="56" width="672" height="338" rx="18" fill="#162D4D" stroke="#2D4A73" stroke-width="2"/>
+    <text x="104" y="102" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="22" font-weight="800">20 Free Browser-Based Tools</text>
+    <rect x="104" y="128" width="286" height="106" rx="12" fill="#FFFFFF"/>
+    <text x="128" y="164" fill="#0D9468" font-family="system-ui,sans-serif" font-size="14" font-weight="800">WRITING &amp; TEXT</text>
+    <text x="128" y="192" fill="#0F2744" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Word Counter, Cleaner, Case</text>
+    <rect x="410" y="128" width="286" height="106" rx="12" fill="#FFFFFF"/>
+    <text x="434" y="164" fill="#0D9468" font-family="system-ui,sans-serif" font-size="14" font-weight="800">SEO &amp; DEVELOPER</text>
+    <text x="434" y="192" fill="#0F2744" font-family="system-ui,sans-serif" font-size="15" font-weight="600">JSON, CSV, Slugs, Base64</text>
+    <rect x="104" y="252" width="286" height="106" rx="12" fill="#FFFFFF"/>
+    <text x="128" y="288" fill="#0D9468" font-family="system-ui,sans-serif" font-size="14" font-weight="800">IMAGE &amp; QR</text>
+    <text x="128" y="316" fill="#0F2744" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Compress, Resize, Convert, QR</text>
+    <rect x="410" y="252" width="286" height="106" rx="12" fill="#10B981"/>
+    <text x="434" y="288" fill="#06281E" font-family="system-ui,sans-serif" font-size="14" font-weight="800">CALCULATORS &amp; PRIVACY</text>
+    <text x="434" y="316" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="15" font-weight="700">100% Local Browser Processing</text>
+  
+</svg>
