@@ -1,0 +1,87 @@
+---
+export const title = "Media Library";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Media Library</title>
+    <style>
+      .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+      .item { border: 1px solid #ccc; padding: 5px; width: 120px; text-align: center; }
+      img { max-width: 100%; height: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Media Library</h1>
+    <div id="admin-content" style="display:none;">
+      <input type="file" id="upload-input" multiple />
+      <button id="upload-btn">Upload</button>
+      <div id="media-grid" class="grid"></div>
+    </div>
+    <script type="module">
+      import { supabase } from "../../lib/supabase";
+      import { isAdmin } from "../../lib/requireAuth";
+
+      const adminDiv = document.getElementById("admin-content");
+
+      async function guard() {
+        const allowed = await isAdmin();
+        if (!allowed) {
+          window.location.href = "/admin/login";
+        } else {
+          adminDiv.style.display = "block";
+          loadMedia();
+        }
+      }
+
+      async function loadMedia() {
+        const { data, error } = await supabase.storage.from("media").list("", { limit: 100, offset: 0, sortBy: { column: "created_at", order: "desc" } });
+        if (error) return console.error(error);
+        const grid = document.getElementById("media-grid");
+        grid.innerHTML = "";
+        data.forEach(file => {
+          const div = document.createElement("div");
+          div.className = "item";
+          const url = supabase.storage.from("media").getPublicUrl(file.name).publicURL;
+          const isImage = file.name.match(/\.(png|jpe?g|gif|webp|svg)$/i);
+          div.innerHTML = `
+            ${isImage ? `<img src="${url}" alt="${file.name}"/>` : `<a href="${url}" target="_blank">${file.name}</a>`}
+            <br/>
+            <button data-name="${file.name}" class="delete">Delete</button>
+          `;
+          grid.appendChild(div);
+        });
+        attachDeleteHandlers();
+      }
+
+      function attachDeleteHandlers() {
+        document.querySelectorAll("button.delete").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const name = btn.dataset.name;
+            if (!confirm(`Delete ${name}?`)) return;
+            const { error } = await supabase.storage.from("media").remove([name]);
+            if (error) return console.error(error);
+            loadMedia();
+          });
+        });
+      }
+
+      async function uploadFiles() {
+        const input = document.getElementById("upload-input");
+        const files = input.files;
+        if (!files.length) return alert("Select files first");
+        for (const file of files) {
+          const { error } = await supabase.storage.from("media").upload(file.name, file, { upsert: true });
+          if (error) console.error('Upload error', file.name, error);
+        }
+        input.value = "";
+        loadMedia();
+      }
+
+      document.getElementById("upload-btn").addEventListener("click", uploadFiles);
+
+      guard();
+    </script>
+  </body>
+</html>

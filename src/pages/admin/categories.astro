@@ -1,0 +1,137 @@
+---
+export const title = "Manage Categories";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Manage Categories</title>
+    <style>
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #ccc; padding: 8px; }
+      th { background: #f5f5f5; }
+    </style>
+  </head>
+  <body>
+    <h1>Manage Categories</h1>
+    <div id="admin-content" style="display:none;">
+      <button id="add-category">Add New Category</button>
+      <table id="categories-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Slug</th><th>Description</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="category-form" style="display:none; margin-top:20px;">
+        <h3 id="form-title">Add Category</h3>
+        <form id="category-form-element">
+          <input type="hidden" name="id" />
+          <label>Name: <input name="name" required /></label><br/>
+          <label>Slug: <input name="slug" required /></label><br/>
+          <label>Description: <input name="description" /></label><br/>
+          <button type="submit">Save</button>
+          <button type="button" id="cancel-category">Cancel</button>
+        </form>
+      </div>
+    </div>
+    <script type="module">
+      import { supabase } from "../../lib/supabase";
+      import { isAdmin } from "../../lib/requireAuth";
+
+      const adminDiv = document.getElementById("admin-content");
+
+      async function guard() {
+        const allowed = await isAdmin();
+        if (!allowed) {
+          window.location.href = "/admin/login";
+        } else {
+          adminDiv.style.display = "block";
+          loadCategories();
+        }
+      }
+
+      async function loadCategories() {
+        const { data, error } = await supabase.from("categories").select("*");
+        if (error) return console.error(error);
+        const tbody = document.querySelector("#categories-table tbody");
+        tbody.innerHTML = "";
+        data.forEach(cat => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${cat.id}</td>
+            <td>${cat.name}</td>
+            <td>${cat.slug}</td>
+            <td>${cat.description}</td>
+            <td>
+              <button class="edit" data-id="${cat.id}">Edit</button>
+              <button class="delete" data-id="${cat.id}">Delete</button>
+            </td>`;
+          tbody.appendChild(tr);
+        });
+        attachRowHandlers();
+      }
+
+      function attachRowHandlers() {
+        document.querySelectorAll("button.edit").forEach(btn => {
+          btn.addEventListener("click", () => editCategory(btn.dataset.id));
+        });
+        document.querySelectorAll("button.delete").forEach(btn => {
+          btn.addEventListener("click", () => deleteCategory(btn.dataset.id));
+        });
+      }
+
+      function showForm(isEdit = false, cat = {}) {
+        document.getElementById("category-form").style.display = "block";
+        document.getElementById("form-title").textContent = isEdit ? "Edit Category" : "Add Category";
+        const form = document.getElementById("category-form-element");
+        form.id.value = cat.id || "";
+        form.name.value = cat.name || "";
+        form.slug.value = cat.slug || "";
+        form.description.value = cat.description || "";
+      }
+
+      async function saveCategory(event) {
+        event.preventDefault();
+        const form = event.target;
+        const payload = {
+          name: form.name.value,
+          slug: form.slug.value,
+          description: form.description.value,
+        };
+        const id = form.id.value;
+        let result;
+        if (id) {
+          result = await supabase.from("categories").update(payload).eq("id", id);
+        } else {
+          result = await supabase.from("categories").insert([payload]);
+        }
+        if (result.error) return console.error(result.error);
+        document.getElementById("category-form").style.display = "none";
+        loadCategories();
+      }
+
+      async function editCategory(id) {
+        const { data, error } = await supabase.from("categories").select("*").eq("id", id).single();
+        if (error) return console.error(error);
+        showForm(true, data);
+      }
+
+      async function deleteCategory(id) {
+        if (!confirm("Delete this category?")) return;
+        const { error } = await supabase.from("categories").delete().eq("id", id);
+        if (error) return console.error(error);
+        loadCategories();
+      }
+
+      document.getElementById("add-category").addEventListener("click", () => showForm());
+      document.getElementById("cancel-category").addEventListener("click", () => {
+        document.getElementById("category-form").style.display = "none";
+      });
+      document.getElementById("category-form-element").addEventListener("submit", saveCategory);
+
+      guard();
+    </script>
+  </body>
+</html>

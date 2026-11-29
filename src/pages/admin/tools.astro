@@ -1,0 +1,149 @@
+---
+export const title = "Manage Tools";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Manage Tools</title>
+    <style>
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #ccc; padding: 8px; }
+      th { background: #f5f5f5; }
+    </style>
+  </head>
+  <body>
+    <h1>Manage Tools</h1>
+    <div id="admin-content" style="display:none;">
+      <button id="add-tool">Add New Tool</button>
+      <table id="tools-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Slug</th><th>Description</th><th>Category ID</th><th>URL</th><th>Icon URL</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="tool-form" style="display:none; margin-top:20px;">
+        <h3 id="form-title">Add Tool</h3>
+        <form id="tool-form-element">
+          <input type="hidden" name="id" />
+          <label>Name: <input name="name" required /></label><br/>
+          <label>Slug: <input name="slug" required /></label><br/>
+          <label>Description: <input name="description" /></label><br/>
+          <label>Category ID: <input name="category_id" /></label><br/>
+          <label>URL: <input name="url" /></label><br/>
+          <label>Icon URL: <input name="icon_url" /></label><br/>
+          <button type="submit">Save</button>
+          <button type="button" id="cancel-tool">Cancel</button>
+        </form>
+      </div>
+    </div>
+    <script type="module">
+      import { supabase } from "../../lib/supabase";
+      import { isAdmin } from "../../lib/requireAuth";
+
+      const adminDiv = document.getElementById("admin-content");
+
+      async function guard() {
+        const allowed = await isAdmin();
+        if (!allowed) {
+          window.location.href = "/admin/login";
+        } else {
+          adminDiv.style.display = "block";
+          loadTools();
+        }
+      }
+
+      async function loadTools() {
+        const { data, error } = await supabase.from("tools").select("*");
+        if (error) return console.error(error);
+        const tbody = document.querySelector("#tools-table tbody");
+        tbody.innerHTML = "";
+        data.forEach(tool => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${tool.id}</td>
+            <td>${tool.name}</td>
+            <td>${tool.slug}</td>
+            <td>${tool.description}</td>
+            <td>${tool.category_id}</td>
+            <td>${tool.url}</td>
+            <td>${tool.icon_url}</td>
+            <td>
+              <button class="edit" data-id="${tool.id}">Edit</button>
+              <button class="delete" data-id="${tool.id}">Delete</button>
+            </td>`;
+          tbody.appendChild(tr);
+        });
+        attachRowHandlers();
+      }
+
+      function attachRowHandlers() {
+        document.querySelectorAll("button.edit").forEach(btn => {
+          btn.addEventListener("click", () => editTool(btn.dataset.id));
+        });
+        document.querySelectorAll("button.delete").forEach(btn => {
+          btn.addEventListener("click", () => deleteTool(btn.dataset.id));
+        });
+      }
+
+      function showForm(isEdit = false, tool = {}) {
+        document.getElementById("tool-form").style.display = "block";
+        document.getElementById("form-title").textContent = isEdit ? "Edit Tool" : "Add Tool";
+        const form = document.getElementById("tool-form-element");
+        form.id.value = tool.id || "";
+        form.name.value = tool.name || "";
+        form.slug.value = tool.slug || "";
+        form.description.value = tool.description || "";
+        form.category_id.value = tool.category_id || "";
+        form.url.value = tool.url || "";
+        form.icon_url.value = tool.icon_url || "";
+      }
+
+      async function saveTool(event) {
+        event.preventDefault();
+        const form = event.target;
+        const payload = {
+          name: form.name.value,
+          slug: form.slug.value,
+          description: form.description.value,
+          category_id: form.category_id.value,
+          url: form.url.value,
+          icon_url: form.icon_url.value,
+        };
+        const id = form.id.value;
+        let result;
+        if (id) {
+          result = await supabase.from("tools").update(payload).eq("id", id);
+        } else {
+          result = await supabase.from("tools").insert([payload]);
+        }
+        if (result.error) return console.error(result.error);
+        document.getElementById("tool-form").style.display = "none";
+        loadTools();
+      }
+
+      async function editTool(id) {
+        const { data, error } = await supabase.from("tools").select("*").eq("id", id).single();
+        if (error) return console.error(error);
+        showForm(true, data);
+      }
+
+      async function deleteTool(id) {
+        if (!confirm("Delete this tool?")) return;
+        const { error } = await supabase.from("tools").delete().eq("id", id);
+        if (error) return console.error(error);
+        loadTools();
+      }
+
+      document.getElementById("add-tool").addEventListener("click", () => showForm());
+      document.getElementById("cancel-tool").addEventListener("click", () => {
+        document.getElementById("tool-form").style.display = "none";
+      });
+      document.getElementById("tool-form-element").addEventListener("submit", saveTool);
+
+      guard();
+    </script>
+  </body>
+</html>

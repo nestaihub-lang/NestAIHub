@@ -1,9 +1,7 @@
 ---
-title: Admin Login
----
-
+title: "Admin Login"
 import { supabase } from "../../lib/supabase";
-
+---
 <h1 class="admin-title">Admin Login</h1>
 
 <form id="loginForm" on:submit="handleLogin(event)">
@@ -25,21 +23,17 @@ import { supabase } from "../../lib/supabase";
     const email = form.email.value;
     const password = form.password.value;
 
-    const { error, data } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    const { error, data } = await supabase.auth.signInWithPassword({ email, password });
 
     if (error) {
       alert("Login failed: " + error.message);
       return;
     }
-
-    // store the session token for later requests (localStorage is the only option on Hostinger)
     if (data.session) {
+      // Store the access token for subsequent calls (supabase client automatically persists it)
       localStorage.setItem("sb-token", data.session.access_token);
     }
-    // redirect to protected dashboard
+    // Redirect to dashboard after successful login
     window.location.href = "/admin/dashboard";
   }
 </script>
