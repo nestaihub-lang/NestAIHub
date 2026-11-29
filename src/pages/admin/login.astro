@@ -1,0 +1,50 @@
+---
+title: Admin Login
+---
+
+import { supabase } from "../../lib/supabase";
+
+<h1 class="admin-title">Admin Login</h1>
+
+<form id="loginForm" on:submit="handleLogin(event)">
+  <label>
+    Email
+    <input type="email" name="email" required />
+  </label><br />
+  <label>
+    Password
+    <input type="password" name="password" required />
+  </label><br />
+  <button type="submit" class="btn-primary">Sign in</button>
+</form>
+
+<script type="module">
+  async function handleLogin(event) {
+    event.preventDefault();
+    const form = event.target;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    const { error, data } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      alert("Login failed: " + error.message);
+      return;
+    }
+
+    // store the session token for later requests (localStorage is the only option on Hostinger)
+    if (data.session) {
+      localStorage.setItem("sb-token", data.session.access_token);
+    }
+    // redirect to protected dashboard
+    window.location.href = "/admin/dashboard";
+  }
+</script>
+
+<style>
+  .admin-title { font-size: 1.5rem; margin-bottom: 1rem; }
+  .btn-primary { background: var(--brand-primary, #0f2744); color: white; padding: 0.5rem 1rem; border: none; cursor: pointer; }
+</style>

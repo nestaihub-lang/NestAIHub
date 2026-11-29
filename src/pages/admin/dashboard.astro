@@ -1,0 +1,25 @@
+---
+title: Admin Dashboard
+---
+
+import { requireAdmin } from "../../lib/requireAuth";
+import { supabase } from "../../lib/supabase";
+
+const allowed = await requireAdmin();
+if (!allowed) {
+  // Guard redirected; render nothing.
+}
+---
+<h1 class="admin-title">Admin Dashboard</h1>
+<p>Welcome, <strong>{(await supabase.auth.getUser()).data?.user?.email}</strong></p>
+<ul>
+  <li><a href="/admin/tools">Manage Tools</a></li>
+  <li><a href="/admin/articles">Manage Articles</a></li>
+  <li><a href="/admin/categories">Manage Categories</a></li>
+  <li><a href="/admin/media">Media Library</a></li>
+  <li><a href="/admin/settings">Site Settings</a></li>
+</ul>
+
+<style>
+  .admin-title { font-size: 1.5rem; margin-bottom: 1rem; }
+</style>
