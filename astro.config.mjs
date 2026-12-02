@@ -8,7 +8,15 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return (
+          pathname !== '/404' &&
+          !pathname.startsWith('/admin') &&
+          !pathname.startsWith('/login') &&
+          !pathname.startsWith('/private')
+        );
+      },
     }),
   ],
   build: {
