@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import { siteConfig } from '../../config/site';
 import { getToolBySlug, type ToolMeta } from '../../data/tools';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
@@ -150,10 +151,7 @@ const articleSchema = {
           <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.85rem;">Try Related Free Tools</h2>
           <div class="grid grid-2">
             {relatedTools.map((tool) => (
-              <a href={`/tools/${tool.slug}`} class="card card-hover" style="color: inherit;">
-                <strong style="font-size: 1.05rem; margin-bottom: 0.3rem;">{tool.name}</strong>
-                <span style="font-size: 0.9rem; color: var(--text-secondary);">{tool.shortDescription}</span>
-              </a>
+              <ToolCard tool={tool} variant="compact" />
             ))}
           </div>
         </section>
@@ -164,18 +162,13 @@ const articleSchema = {
           <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.85rem;">Related Articles</h2>
           <div class="grid grid-3">
             {relatedPosts.map((rel) => (
-              <article class="card card-hover">
-                <span class="badge" style="align-self: flex-start; margin-bottom: 0.5rem;">{rel.data.category}</span>
-                <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">
-                  <a href={`/blog/${rel.id}`} style="color: var(--text-primary);">{rel.data.title}</a>
-                </h3>
-                <p style="margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--text-secondary); flex: 1;">
-                  {rel.data.description}
-                </p>
-                <a href={`/blog/${rel.id}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
-                  Read More <Icon name="arrow-right" size={14} />
-                </a>
-              </article>
+              <ArticleCard
+                post={rel}
+                headingLevel="h3"
+                showImage={false}
+                footerStyle="button"
+                ctaLabel="Read More"
+              />
             ))}
           </div>
         </section>

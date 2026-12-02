@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
 import { toolsData } from '../../data/tools';
 import { toolCategories } from '../../data/categories';
 ---
@@ -45,25 +45,12 @@ import { toolCategories } from '../../data/categories';
 
       <div id="tools-grid" class="grid grid-3">
         {toolsData.map((tool) => (
-          <article
-            class="card card-hover tool-card-item"
-            data-name={tool.name.toLowerCase()}
-            data-desc={tool.shortDescription.toLowerCase()}
-            data-cats={tool.categories.join(',')}
-          >
-            <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem;">
-              <span class="badge" style="padding: 0.45rem;">
-                <Icon name={tool.icon} size={18} />
-              </span>
-              <h2 style="margin: 0; font-size: 1.12rem;">{tool.name}</h2>
-            </div>
-            <p style="margin: 0 0 1.1rem; color: var(--text-secondary); font-size: 0.93rem; flex: 1;">
-              {tool.shortDescription}
-            </p>
-            <a href={`/tools/${tool.slug}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
-              Open Tool <Icon name="arrow-right" size={15} />
-            </a>
-          </article>
+          <ToolCard
+            tool={tool}
+            headingLevel="h2"
+            class="tool-card-item"
+            includeFilterData={true}
+          />
         ))}
       </div>
 

@@ -1,20 +1,25 @@
 /* NestAIHub Design System — Light & Dark Modes */
 :root {
   --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #f1f5f9;
-  --bg-card: #ffffff;
+  --bg-secondary: #f2f6fa;
+  --bg-tertiary: #e9eff6;
+  --bg-card: #f8fafd;
+  --bg-card-alt: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-card-hover-alt: #ffffff;
   --bg-input: #ffffff;
   --text-primary: #0f2744;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-color: #dce4ef;
+  --border-card: #d5e0ec;
+  --border-strong: #c4d1e2;
   --navy: #0f2744;
   --navy-light: #1e3a5f;
   --accent: #0d9468;
   --accent-hover: #0a7a56;
   --accent-soft: rgba(16, 185, 129, 0.12);
+  --accent-border: rgba(13, 148, 104, 0.2);
   --danger: #dc2626;
   --danger-soft: rgba(220, 38, 38, 0.1);
   --warning: #d97706;
@@ -22,8 +27,10 @@
   --shadow-sm: 0 1px 2px rgba(15, 39, 68, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 39, 68, 0.08);
   --shadow-lg: 0 10px 28px rgba(15, 39, 68, 0.1);
+  --shadow-card: 0 1px 2px rgba(15, 39, 68, 0.05), 0 4px 12px rgba(15, 39, 68, 0.045);
+  --shadow-card-hover: 0 10px 24px rgba(15, 39, 68, 0.09), 0 3px 8px rgba(13, 148, 104, 0.08);
   --radius-sm: 8px;
-  --radius-md: 12px;
+  --radius-md: 14px;
   --radius-lg: 16px;
   --container-max: 1200px;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -32,27 +39,34 @@
 
 [data-theme="dark"] {
   --bg-primary: #0b1626;
-  --bg-secondary: #101e33;
-  --bg-tertiary: #162742;
-  --bg-card: #132238;
+  --bg-secondary: #0f1d32;
+  --bg-tertiary: #1a2d49;
+  --bg-card: #152640;
+  --bg-card-alt: #172a46;
+  --bg-card-hover: #192e4d;
+  --bg-card-hover-alt: #1c3355;
   --bg-input: #0e1a2d;
   --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --border-color: #233854;
-  --border-strong: #324d73;
+  --border-color: #243b5c;
+  --border-card: #2b456b;
+  --border-strong: #395885;
   --navy: #f1f5f9;
   --navy-light: #93c5fd;
   --accent: #10b981;
   --accent-hover: #34d399;
   --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-border: rgba(16, 185, 129, 0.28);
   --danger: #f87171;
   --danger-soft: rgba(248, 113, 113, 0.15);
   --warning: #fbbf24;
   --warning-soft: rgba(251, 191, 36, 0.15);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.48);
+  --shadow-card: 0 2px 6px rgba(2, 6, 15, 0.36), 0 6px 16px rgba(2, 6, 15, 0.24);
+  --shadow-card-hover: 0 12px 28px rgba(2, 6, 15, 0.5), 0 4px 12px rgba(16, 185, 129, 0.14);
 }
 
 *,
@@ -209,36 +223,162 @@ a:hover {
 /* Cards & Grids */
 .grid {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .grid-2 {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 }
 
 .grid-3 {
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
 }
 
 .grid-4 {
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
 }
 
 .card {
   background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
-  padding: 1.35rem;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
-.card-hover:hover {
+.section-alt .card {
+  background-color: var(--bg-card-alt);
+}
+
+a.card,
+a.card:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.card-hover:focus-within {
   border-color: var(--accent);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-3px);
+  }
+
+  .section-alt .card-hover:hover {
+    background-color: var(--bg-card-hover-alt);
+  }
+
+  .card-hover:hover .card-icon {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .card-hover:hover .card-title a {
+    color: var(--accent);
+  }
+
+  .card-hover:hover .card-cta-arrow {
+    transform: translateX(2px);
+  }
+}
+
+.card-hover:active {
+  border-color: var(--accent);
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 10px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.card-title a {
+  color: var(--text-primary);
+  transition: color 0.18s ease;
+}
+
+.card-title a:hover {
+  color: var(--accent);
+}
+
+.card-desc {
+  margin: 0 0 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.card-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.card-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-icon,
+  .card-cta-arrow,
+  .blog-thumb-wrap img {
+    transition: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
 }
 
 /* Badges */
@@ -292,8 +432,8 @@ a:hover {
 
 /* Tool UI Helpers */
 .tool-workspace {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-md);
@@ -472,9 +612,9 @@ a:hover {
 
 .blog-thumb-wrap {
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   border: 1px solid var(--border-color);
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
   aspect-ratio: 16 / 9;
   background-color: var(--bg-secondary);
 }
@@ -484,11 +624,13 @@ a:hover {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card-hover:hover .blog-thumb-wrap img {
-  transform: scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover .blog-thumb-wrap img {
+    transform: scale(1.03);
+  }
 }
 
 .article-hero-figure {
@@ -535,6 +677,12 @@ a:hover {
 @media (max-width: 640px) {
   .section {
     padding: 2.25rem 0;
+  }
+  .grid {
+    gap: 1.125rem;
+  }
+  .card {
+    padding: 1.25rem;
   }
   .tool-workspace {
     padding: 1rem;

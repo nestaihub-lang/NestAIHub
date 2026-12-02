@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import type { ToolMeta } from '../data/tools';
+
+interface Props {
+  tool: ToolMeta;
+  variant?: 'default' | 'compact';
+  headingLevel?: 'h2' | 'h3';
+  showIcon?: boolean;
+  ctaVariant?: 'outline' | 'primary';
+  ctaLabel?: string;
+  showArrow?: boolean;
+  class?: string;
+  includeFilterData?: boolean;
+}
+
+const {
+  tool,
+  variant = 'default',
+  headingLevel = 'h3',
+  showIcon = true,
+  ctaVariant = 'outline',
+  ctaLabel = 'Open Tool',
+  showArrow = true,
+  class: className = '',
+  includeFilterData = false,
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+const btnClass = ctaVariant === 'primary' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+const filterProps = includeFilterData
+  ? {
+      'data-name': tool.name.toLowerCase(),
+      'data-desc': tool.shortDescription.toLowerCase(),
+      'data-cats': tool.categories.join(','),
+    }
+  : {};
+---
+
+{variant === 'compact' ? (
+  <a href={`/tools/${tool.slug}`} class:list={['card card-hover tool-card', className]} {...filterProps}>
+    <div class="card-header-row" style="margin-bottom: 0.6rem;">
+      {showIcon && (
+        <span class="card-icon">
+          <Icon name={tool.icon} size={18} />
+        </span>
+      )}
+      <strong class="card-title" style="font-size: 1.05rem;">{tool.name}</strong>
+    </div>
+    <span class="card-desc" style="margin-bottom: 0;">{tool.shortDescription}</span>
+  </a>
+) : (
+  <article class:list={['card card-hover tool-card', className]} {...filterProps}>
+    <div class="card-header-row">
+      {showIcon && (
+        <span class="card-icon">
+          <Icon name={tool.icon} size={18} />
+        </span>
+      )}
+      <HeadingTag class="card-title">{tool.name}</HeadingTag>
+    </div>
+    <p class="card-desc">{tool.shortDescription}</p>
+    <a href={`/tools/${tool.slug}`} class={btnClass} style="align-self: flex-start;">
+      {ctaLabel}
+      {showArrow && (
+        <span class="card-cta-arrow">
+          <Icon name="arrow-right" size={14} />
+        </span>
+      )}
+    </a>
+  </article>
+)}

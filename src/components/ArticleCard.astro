@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  variant?: 'default' | 'compact';
+  headingLevel?: 'h2' | 'h3';
+  showImage?: boolean;
+  showReadingTime?: boolean;
+  footerStyle?: 'meta' | 'button';
+  ctaLabel?: string;
+  class?: string;
+  includeFilterData?: boolean;
+}
+
+const {
+  post,
+  variant = 'default',
+  headingLevel = 'h3',
+  showImage = true,
+  showReadingTime = false,
+  footerStyle = 'meta',
+  ctaLabel = 'Read More',
+  class: className = '',
+  includeFilterData = false,
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+const filterProps = includeFilterData
+  ? {
+      'data-title': post.data.title.toLowerCase(),
+      'data-desc': post.data.description.toLowerCase(),
+      'data-cat': post.data.category,
+    }
+  : {};
+---
+
+{variant === 'compact' ? (
+  <a href={`/blog/${post.id}`} class:list={['card card-hover article-card', className]} {...filterProps}>
+    <span class="badge" style="align-self: flex-start; margin-bottom: 0.65rem;">{post.data.category}</span>
+    <HeadingTag class="card-title" style="margin-bottom: 0.45rem;">{post.data.title}</HeadingTag>
+    <p class="card-desc" style="margin-bottom: 0;">{post.data.description}</p>
+  </a>
+) : (
+  <article class:list={['card card-hover article-card', className]} {...filterProps}>
+    {showImage && (
+      <div class="blog-thumb-wrap">
+        <img
+          src={post.data.featuredImage}
+          alt={post.data.featuredImageAlt ?? post.data.title}
+          loading="lazy"
+        />
+      </div>
+    )}
+    <div class="card-meta-row">
+      <span class="badge">{post.data.category}</span>
+      {showReadingTime && (
+        <span style="font-size: 0.8rem; color: var(--text-muted);">{post.data.readingTime}</span>
+      )}
+    </div>
+    <HeadingTag class="card-title" style="margin-bottom: 0.55rem;">
+      <a href={`/blog/${post.id}`}>{post.data.title}</a>
+    </HeadingTag>
+    <p class="card-desc">{post.data.description}</p>
+    {footerStyle === 'button' ? (
+      <a href={`/blog/${post.id}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
+        {ctaLabel}
+        <span class="card-cta-arrow">
+          <Icon name="arrow-right" size={14} />
+        </span>
+      </a>
+    ) : (
+      <div class="card-footer-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <a href={`/blog/${post.id}`} style="font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem;">
+          {ctaLabel} <span class="card-cta-arrow">&rarr;</span>
+        </a>
+      </div>
+    )}
+  </article>
+)}

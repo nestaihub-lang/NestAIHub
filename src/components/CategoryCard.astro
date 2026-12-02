@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import type { ToolCategory } from '../data/categories';
+
+interface Props {
+  category: ToolCategory;
+  variant?: 'compact' | 'detailed';
+  toolCount?: number;
+}
+
+const { category, variant = 'compact', toolCount = 0 } = Astro.props;
+---
+
+{variant === 'compact' ? (
+  <a href={`/categories/${category.slug}`} class="card card-hover category-card">
+    <div class="card-header-row">
+      <span class="card-icon">
+        <Icon name={category.icon} size={18} />
+      </span>
+      <h3 class="card-title">{category.name}</h3>
+    </div>
+    <p class="card-desc" style="margin-bottom: 0;">{category.description}</p>
+  </a>
+) : (
+  <article class="card card-hover category-card">
+    <div class="card-header-row">
+      <span class="card-icon">
+        <Icon name={category.icon} size={20} />
+      </span>
+      <h2 class="card-title" style="font-size: 1.15rem;">{category.name}</h2>
+    </div>
+    <p class="card-desc">{category.description}</p>
+    <div class="card-footer-meta">
+      <span>
+        {category.slug === 'ai-tools' ? 'Guides & Tutorials' : `${toolCount} Free Tools`}
+      </span>
+      <a href={`/categories/${category.slug}`} class="btn btn-outline btn-sm">
+        Explore
+        <span class="card-cta-arrow">
+          <Icon name="arrow-right" size={14} />
+        </span>
+      </a>
+    </div>
+  </article>
+)}

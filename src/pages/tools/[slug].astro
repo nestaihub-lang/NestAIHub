@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import ToolRenderer from '../../components/tools/ToolRenderer';
 import { toolsData, getToolBySlug, type ToolMeta } from '../../data/tools';
 import { toolCategories } from '../../data/categories';
@@ -118,15 +119,7 @@ const relatedPosts = allPosts.filter((p) => tool.relatedArticles.includes(p.id))
           <h2 class="section-title" style="font-size: 1.45rem; margin-bottom: 1rem;">Related Tools</h2>
           <div class="grid grid-3">
             {relatedTools.map((rel) => (
-              <article class="card card-hover">
-                <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">{rel.name}</h3>
-                <p style="margin: 0 0 0.9rem; font-size: 0.9rem; color: var(--text-secondary); flex: 1;">
-                  {rel.shortDescription}
-                </p>
-                <a href={`/tools/${rel.slug}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
-                  Open Tool <Icon name="arrow-right" size={14} />
-                </a>
-              </article>
+              <ToolCard tool={rel} headingLevel="h3" />
             ))}
           </div>
         </section>
@@ -137,11 +130,7 @@ const relatedPosts = allPosts.filter((p) => tool.relatedArticles.includes(p.id))
           <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.85rem;">Related Guides</h2>
           <div class="grid grid-2">
             {relatedPosts.map((post) => (
-              <a href={`/blog/${post.id}`} class="card card-hover" style="color: inherit;">
-                <span class="badge" style="align-self: flex-start; margin-bottom: 0.45rem;">{post.data.category}</span>
-                <strong style="font-size: 1.02rem; margin-bottom: 0.25rem;">{post.data.title}</strong>
-                <span style="font-size: 0.88rem; color: var(--text-secondary);">{post.data.description}</span>
-              </a>
+              <ArticleCard post={post} variant="compact" headingLevel="h3" />
             ))}
           </div>
         </section>

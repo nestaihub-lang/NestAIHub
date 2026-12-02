@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import { blogCategories } from '../../data/categories';
 import { getCollection } from 'astro:content';
 
@@ -27,7 +28,7 @@ const formatDate = (d: Date) =>
       </p>
 
       {featuredPost && (
-        <article class="card" style="margin-bottom: 2.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center;">
+        <article class="card card-hover" style="margin-bottom: 2.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center;">
           <div class="blog-thumb-wrap" style="margin-bottom: 0;">
             <img
               src={featuredPost.data.featuredImage}
@@ -43,8 +44,8 @@ const formatDate = (d: Date) =>
                 {formatDate(featuredPost.data.pubDate)} &middot; {featuredPost.data.readingTime}
               </span>
             </div>
-            <h2 style="margin: 0 0 0.6rem; font-size: 1.5rem;">
-              <a href={`/blog/${featuredPost.id}`} style="color: var(--text-primary);">
+            <h2 class="card-title" style="margin: 0 0 0.6rem; font-size: 1.5rem;">
+              <a href={`/blog/${featuredPost.id}`}>
                 {featuredPost.data.title}
               </a>
             </h2>
@@ -83,34 +84,15 @@ const formatDate = (d: Date) =>
 
       <div id="blog-grid" class="grid grid-3">
         {allPosts.map((post) => (
-          <article
-            class="card card-hover blog-card-item"
-            data-title={post.data.title.toLowerCase()}
-            data-desc={post.data.description.toLowerCase()}
-            data-cat={post.data.category}
-          >
-            <div class="blog-thumb-wrap">
-              <img
-                src={post.data.featuredImage}
-                alt={post.data.featuredImageAlt ?? post.data.title}
-                loading="lazy"
-              />
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-              <span class="badge">{post.data.category}</span>
-              <span style="font-size: 0.8rem; color: var(--text-muted);">{post.data.readingTime}</span>
-            </div>
-            <h2 style="margin: 0 0 0.5rem; font-size: 1.12rem; line-height: 1.35;">
-              <a href={`/blog/${post.id}`} style="color: var(--text-primary);">{post.data.title}</a>
-            </h2>
-            <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.91rem; flex: 1;">
-              {post.data.description}
-            </p>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--text-muted);">
-              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-              <a href={`/blog/${post.id}`} style="font-weight: 600;">Read More &rarr;</a>
-            </div>
-          </article>
+          <ArticleCard
+            post={post}
+            headingLevel="h2"
+            showImage={true}
+            showReadingTime={true}
+            footerStyle="meta"
+            class="blog-card-item"
+            includeFilterData={true}
+          />
         ))}
       </div>
 

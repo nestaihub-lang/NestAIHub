@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import { toolCategories, type ToolCategory } from '../../data/categories';
 import { getToolsByCategory } from '../../data/tools';
 import { getCollection } from 'astro:content';
@@ -48,20 +49,7 @@ const aiPosts = isAiCategory
       {tools.length > 0 && (
         <div class="grid grid-3" style="margin-bottom: 2.5rem;">
           {tools.map((tool) => (
-            <article class="card card-hover">
-              <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.7rem;">
-                <span class="badge" style="padding: 0.45rem;">
-                  <Icon name={tool.icon} size={18} />
-                </span>
-                <h2 style="margin: 0; font-size: 1.1rem;">{tool.name}</h2>
-              </div>
-              <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.92rem; flex: 1;">
-                {tool.shortDescription}
-              </p>
-              <a href={`/tools/${tool.slug}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
-                Open Tool <Icon name="arrow-right" size={14} />
-              </a>
-            </article>
+            <ToolCard tool={tool} headingLevel="h2" />
           ))}
         </div>
       )}
@@ -76,16 +64,13 @@ const aiPosts = isAiCategory
           </p>
           <div class="grid grid-3">
             {aiPosts.map((post) => (
-              <article class="card card-hover">
-                <span class="badge" style="align-self: flex-start; margin-bottom: 0.6rem;">{post.data.category}</span>
-                <h3 style="margin: 0 0 0.5rem; font-size: 1.08rem;">{post.data.title}</h3>
-                <p style="margin: 0 0 1rem; font-size: 0.9rem; color: var(--text-secondary); flex: 1;">
-                  {post.data.description}
-                </p>
-                <a href={`/blog/${post.id}`} class="btn btn-outline btn-sm" style="align-self: flex-start;">
-                  Read Article <Icon name="arrow-right" size={14} />
-                </a>
-              </article>
+              <ArticleCard
+                post={post}
+                headingLevel="h3"
+                showImage={false}
+                footerStyle="button"
+                ctaLabel="Read Article"
+              />
             ))}
           </div>
         </section>
