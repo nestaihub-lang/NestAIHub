@@ -7,7 +7,7 @@ pubDate: 2026-12-08
 author: "NestAIHub Editorial Team"
 featuredImage: "/images/blog/featured/why-ai-makes-up-information-ai-hallucinations.webp"
 featuredImageAlt: "Person checking an AI chatbot answer for hallucinations and warning signs on a laptop"
-draft: true
+draft: false
 readingTime: "5 min read"
 relatedTools: ["text-diff-checker", "word-counter", "reading-time-calculator"]
 focusKeyword: "AI Hallucinations"
